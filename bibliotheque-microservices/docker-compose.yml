@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  livre-service:
+    build: ./livre-service
+    ports:
+      - "3001:3001"
+
+  membre-service:
+    build: ./membre-service
+    ports:
+      - "3002:3002"
+
+  emprunt-service:
+    build: ./emprunt-service
+    ports:
+      - "3003:3003"
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - livre-service
+      - membre-service
+      - emprunt-service
